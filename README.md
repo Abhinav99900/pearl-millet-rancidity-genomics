@@ -23,7 +23,7 @@ confirmed causal loci.
 ## Workflow (start to end)
 
 The complete workflow, with all commands, is described in
-`manuscript_v2/additional_files/Additional_file_1.docx` (Supplementary Method S1):
+`manuscript_v2/additional_files/Additional_file_1.docx`:
 
 1. **Read QC and trimming:** FastQC, MultiQC and fastp
 2. **Alignment:** BWA-MEM2 to the Tift 23D2B1-P1-P5 reference; SAMtools sorting and indexing; Picard
@@ -74,6 +74,10 @@ they will be publicly released on 1 June 2027 or upon publication, whichever is 
 
 ## Version history
 
+- **2.3:** wording and layout only; no result changed. The gene class "Shared alleles only" is now called
+  "Common alleles only", the `read_check` and `status_in_other` code `shared` is now `common`, and the column
+  `n_shared_reliable` is now `n_common_reliable`, in the scripts, tables, Figure 5 and Additional files 1 and 3–5.
+  Figure 1 and the graphical abstract were redrawn, and the Additional files use plain table headers.
 - **2.2:** repository aligned with the final manuscript. Figure 1 (workflow) and Figure 6 (Circos view) updated
   and the graphical abstract added; `manuscript_data/` regenerated with the current table numbering; folders of
   the earlier list-level version (`figures/`, `figures_pdf/`, `supplementary/`, `candidate_lists/`,

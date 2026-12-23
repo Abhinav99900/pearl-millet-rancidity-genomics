@@ -92,7 +92,7 @@ for v,o in (('GHB-732','GHB-538'),('GHB-538','GHB-732')):
             if not rel: st='not_reliable'
             elif key in ot['raw']:
                 x=ot['raw'][key]
-                st='shared' if any(x is y for y in ot['filt']) and reliable(x,ot['flag'],g) else 'present_lowconf'
+                st='common' if any(x is y for y in ot['filt']) and reliable(x,ot['flag'],g) else 'present_lowconf'
             elif v=='GHB-732': st='absent_confirmed' if ref_cov_538(r['chrom'],r['pos']) else 'absent_unknown_coverage'
             else: st='absent_called_nearby' if near_732(r['chrom'],r['pos']) else 'absent_unknown_coverage'
             out.append([v,g,r['chrom'],r['pos'],r['ref'],r['alt'],a[2],a[1],a[9],a[10],r['GT'],r['DP'],r['GQ'],r['AF'],r['hom'],(g,r['chrom'],r['pos']) in me['flag'],rel,st])

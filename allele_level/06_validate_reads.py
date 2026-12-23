@@ -18,8 +18,8 @@ def altlike(v,ref,alt):
 out=[];cnt=collections.Counter()
 for r in R:
     r=dict(r)
-    if r['reliable']!='True' or r['status_in_other']=='shared':
-        r['read_check']='shared' if r['status_in_other']=='shared' else 'not_reliable'; out.append(r); continue
+    if r['reliable']!='True' or r['status_in_other']=='common':
+        r['read_check']='common' if r['status_in_other']=='common' else 'not_reliable'; out.append(r); continue
     me,oth=('732','538') if r['variety']=='GHB-732' else ('538','732')
     key=(r['chrom'],int(r['pos']),r['ref'],r['alt'])
     s=X[r['variety']][0][key]; o=X[r['variety']][1][key]

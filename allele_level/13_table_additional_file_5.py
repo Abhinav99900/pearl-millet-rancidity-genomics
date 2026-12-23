@@ -1,11 +1,11 @@
 import json,csv,openpyxl
-from openpyxl.styles import Font,PatternFill,Alignment
+from openpyxl.styles import Font,Border,Side,Alignment
 rows=json.load(open('uni/ranking2.json'))
 G={r['gene_id']:r for r in csv.DictReader(open('uni/final_gene_classes.tsv'),delimiter='\t')}
 wb=openpyxl.Workbook()
 def sheet(ws,header,data):
     ws.append(header); [ws.append(r) for r in data]
-    for c in ws[1]: c.font=Font(bold=True,color='FFFFFF'); c.fill=PatternFill('solid',fgColor='1F4E78'); c.alignment=Alignment(wrap_text=True,vertical='center')
+    for c in ws[1]: c.font=Font(name='Calibri',size=11,bold=True); c.border=Border(bottom=Side(style='thin')); c.alignment=Alignment(wrap_text=True,vertical='center')
     ws.freeze_panes='A2'
     for col in ws.columns: ws.column_dimensions[col[0].column_letter].width=min(50,max(10,max(len(str(c.value or '')) for c in col)*0.9))
 ws=wb.active; ws.title='README'
@@ -30,7 +30,7 @@ tg=[('PgTAGLip1','Pgl_GLEAN_10023115','No validated variety-specific coding alle
     ('PgTAGLip3','Pgl_GLEAN_10011213','Complex locus: 46 paralog-flagged coding calls, 2.28x depth in GHB-732; HIGH-impact calls (stop/frameshift) at similar low allele fractions in both varieties; two GHB-732-specific missense alleles (p.Arg347Trp, p.His332Gln) not interpreted')]
 sheet(wb.create_sheet('PgTAGLip1-3 status'),['Gene (Aher et al. [10])','Locus','Chromosome','In GHB-732 list','In GHB-538 list','Allele-level class','Paralog-flagged coding calls','Depth ratio GHB-732','Depth ratio GHB-538','Allele-level interpretation'],
  [[n,g,G[g]['chrom'],G[g]['in_732_list'],G[g]['in_538_list'],G[g]['allele_class'],G[g]['paralog_flagged_variants'],G[g]['depth_ratio_732'],G[g]['depth_ratio_538'],t] for n,g,t in tg])
-sheet(wb.create_sheet('Primers (Table 8)'),['Gene','Locus','Forward (5\'-3\')','Fwd Tm (°C)','Fwd GC (%)','Reverse (5\'-3\')','Rev Tm (°C)','Rev GC (%)','Amplicon (bp)','CDS position','Spans exon-exon junction','Primer-BLAST (C. americanus, nt)','Min. mismatches to nearest non-target candidate CDS (F / R)','Variants under primers (either variety)','Note'],[
+sheet(wb.create_sheet('Primers (Table 8)'),['Gene','Locus','Forward (5\'-3\')','Fwd Tm (°C)','Fwd GC (%)','Reverse (5\'-3\')','Rev Tm (°C)','Rev GC (%)','Amplicon (bp)','CDS position','Spans exon-exon junction','Primer-BLAST (C. americanus, nt)','Min. mismatches to the CDS of the nearest non-target candidate gene (F / R)','Variants under primers (either variety)','Note'],[
  ['SDP1','Pgl_GLEAN_10017888','GCAGGTACATGAGGCGGATT',60.18,55,'CAGAACACCACATCCCGGAG',60.39,60,105,'66-170','No','No off-target product','5 / 5','None','No variant in amplicon'],
  ['MAGL','Pgl_GLEAN_10036216','GGCAGGCATCTTTGTACCCT',60.03,55,'AGAATATCGGTGCCACAGCC',60.18,55,117,'395-511','Yes','No off-target product','5 / 4','None','No variant in amplicon'],
  ['PER52-like POX','Pgl_GLEAN_10033116','CGGTGCATCCAGTACAAGGA',59.75,55,'ACTTCCAAAGGCATCCCTGG',59.96,55,243,'391-633','Yes','No off-target product','4 / 4','None','Product > 150 bp because of tandem paralog Pgl_GLEAN_10033115; amplicon includes GHB-732 p.Ser180fs site and other variant positions']])

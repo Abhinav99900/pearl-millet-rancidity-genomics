@@ -14,7 +14,7 @@ for r in R:
     if r['paralog_flag']=='True': par[g]+=1
     if r['reliable']=='True': rel[g]+=1
     if r['read_check']=='specific': spec[g]['LR' if r['variety']=='GHB-732' else 'HR'].append(r)
-    if r['read_check']=='shared' and r['variety']=='GHB-732': sh[g]+=1
+    if r['read_check']=='common' and r['variety']=='GHB-732': sh[g]+=1
 out=[]
 for u in U:
     g=u['gene_id']
@@ -25,12 +25,12 @@ for u in U:
     elif lr and not hr: c='LR-specific'
     elif hr and not lr: c='HR-specific'
     elif lr and hr: c='Both varieties'
-    elif sh[g]: c='Shared alleles only'
+    elif sh[g]: c='Common alleles only'
     else: c='No reliable coding difference'
     lrH=sum(x['impact']=='HIGH' for x in spec[g]['LR']); hrH=sum(x['impact']=='HIGH' for x in spec[g]['HR'])
     out.append(dict(gene_id=g,chrom=coords[g][0],start=coords[g][1],end=coords[g][2],in_732_list=u['in_732_list'],in_538_list=u['in_538_list'],
         functional_category=cat.get(g,'Not assigned (auxiliary/other)'),annotation=u['function'],allele_class=c,
-        n_LR_specific=lr,n_LR_specific_HIGH=lrH,n_HR_specific=hr,n_HR_specific_HIGH=hrH,n_shared_reliable=sh[g],
+        n_LR_specific=lr,n_LR_specific_HIGH=lrH,n_HR_specific=hr,n_HR_specific_HIGH=hrH,n_common_reliable=sh[g],
         paralog_flagged_variants=par[g],depth_ratio_732=round(dr.get('GHB-732',float('nan')),2),depth_ratio_538=round(dr.get('GHB-538',float('nan')),2)))
 with open('uni/final_gene_classes.tsv','w') as f:
     w=csv.DictWriter(f,list(out[0]),delimiter='\t'); w.writeheader(); [w.writerow(o) for o in out]
@@ -45,7 +45,7 @@ for o in out:
     X[(grp,o['allele_class'])]+=1
 for k in sorted(X): print(k,X[k])
 T=collections.Counter((o['functional_category'],o['allele_class']) for o in out)
-cats=sorted(set(o['functional_category'] for o in out)); cls=['LR-specific','HR-specific','Both varieties','Shared alleles only','No reliable coding difference','Complex locus']
+cats=sorted(set(o['functional_category'] for o in out)); cls=['LR-specific','HR-specific','Both varieties','Common alleles only','No reliable coding difference','Complex locus']
 print('\t'.join(['cat']+cls))
 for c in cats: print('\t'.join([c[:30]]+[str(T[(c,k)]) for k in cls]))
 CH=collections.Counter((o['chrom'],o['allele_class']) for o in out)

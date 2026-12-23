@@ -1,4 +1,4 @@
-# Joint-genotyping robustness check (manuscript v20, Methods 5.6 and Results 2.5)
+# Joint-genotyping robustness check (manuscript Methods 5.6 and Results 2.5)
 
 Both final BAM files were genotyped jointly over the 1,370 candidate gene models and the allele-level
 analysis was repeated with unchanged rules.
@@ -15,5 +15,5 @@ analysis was repeated with unchanged rules.
 
 Input provided: `joint_raw.vcf.gz` (output of step 1, both varieties, gene-model intervals), and `bam_new_sites/` (site lists and read counts for the 53 new sites; append each `*_new.out` to the matching file in `allele_level/bam/` before step 6), so steps 2–7 can be re-run without the BAM files.
 
-Results: `JOINT_GENOTYPING_SUMMARY.txt`, `Coding_alleles.tsv`, `coding_alleles_validated.tsv`,
+Results: `JOINT_GENOTYPING_SUMMARY.txt`, `coding_alleles_validated.tsv`,
 `final_gene_classes.tsv`, `threshold_sensitivity_joint.tsv`; summary tables in Additional file 5 (sheet "Joint genotyping").

@@ -4,7 +4,7 @@ filtered gene-region VCFs exactly: 36,938/36,938 and 34,886/34,886 records). Snp
 Same reliability, paralog, read-level and complex-locus rules as the published analysis. Absence in the other
 variety is now taken from that sample's joint genotype (called, DP>=10) in both directions.
 
-                                   published (v19)     joint genotyping
+                                   main analysis       joint genotyping
 Validated alleles GHB-732 / GHB-538   418 / 257           418 / 257   (672/675 identical alleles)
 LR-specific / HR-specific / Both      142 / 83 / 41       141 / 83 / 37
 Complex loci                          283                 290

@@ -2,7 +2,7 @@
 """Allele table from the JOINT GHB-732 + GHB-538 calls (GATK GenotypeGVCFs on both gVCFs).
 Same rules as 03_allele_table.py (reliable genotype, paralog-like cluster), but the status of an
 allele in the other variety is read from the other sample's genotype at the same joint record:
-  shared           other sample carries the allele, record PASS, other genotype reliable
+  common           other sample carries the allele, record PASS, other genotype reliable
   present_lowconf  other sample carries the allele but record failed filters or genotype not reliable
   absent_confirmed other sample does not carry the allele and has a called genotype with DP>=10
   absent_unknown_coverage  otherwise (no call or DP<10 in the other sample)
@@ -74,7 +74,7 @@ for v,o in (('GHB-732','GHB-538'),('GHB-538','GHB-732')):
         for g,a in sorted(r['ann'].items()):
             rel=reliable(r,me['flag'],g)
             if not rel: st='not_reliable'
-            elif x['called']: st='shared' if reliable(x,ot['flag'],g) else 'present_lowconf'
+            elif x['called']: st='common' if reliable(x,ot['flag'],g) else 'present_lowconf'
             elif not x['nocall'] and x['DP']>=10: st='absent_confirmed'
             else: st='absent_unknown_coverage'
             out.append([v,g,r['chrom'],r['pos'],r['ref'],r['alt'],a[2],a[1],a[9],a[10],r['GT'],r['DP'],r['GQ'],r['AF'],r['hom'],(g,r['chrom'],r['pos']) in me['flag'],rel,st,
